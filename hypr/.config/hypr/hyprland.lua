@@ -14,7 +14,6 @@
 -- Create your files separately and then require them like this:
 -- require("myColors")
 
-require("monitors")
 require("autostart")
 require("keybindings")
 
@@ -47,10 +46,10 @@ hl.env("HYPRCURSOR_THEME", "WiiCursorTheme")
 hl.env("XCURSOR_SIZE", "32")
 
 -- Gaming (NVIDIA): newest DLSS in every game, and a shader cache that doesn't get wiped
-hl.env("PROTON_DLSS_UPGRADE", "1")                    -- GE/cachyos: fetch latest DLSS + newest preset
-hl.env("PROTON_ENABLE_NGX_UPDATER", "1")              -- Valve Proton: let NVIDIA update DLSS
-hl.env("__GL_SHADER_DISK_CACHE_SIZE", "12000000000")  -- 12 GB shader cache (default is small)
-hl.env("__GL_SHADER_DISK_CACHE_SKIP_CLEANUP", "1")    -- never auto-delete it, so no repeat long loads
+hl.env("PROTON_DLSS_UPGRADE", "1") -- GE/cachyos: fetch latest DLSS + newest preset
+hl.env("PROTON_ENABLE_NGX_UPDATER", "1") -- Valve Proton: let NVIDIA update DLSS
+hl.env("__GL_SHADER_DISK_CACHE_SIZE", "12000000000") -- 12 GB shader cache (default is small)
+hl.env("__GL_SHADER_DISK_CACHE_SKIP_CLEANUP", "1") -- never auto-delete it, so no repeat long loads
 
 -----------------------
 ----- PERMISSIONS -----
@@ -148,7 +147,7 @@ hl.animation({ leaf = "layersIn", enabled = true, speed = 4, bezier = "easeOutQu
 hl.animation({ leaf = "layersOut", enabled = true, speed = 1.5, bezier = "linear", style = "fade" })
 hl.animation({ leaf = "fadeLayersIn", enabled = true, speed = 1.79, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1.39, bezier = "almostLinear" })
-hl.curve("wsGlide", { type = "bezier", points = { {0.16, 1}, {0.3, 1} } })  -- smooth decelerate for workspace slides
+hl.curve("wsGlide", { type = "bezier", points = { { 0.16, 1 }, { 0.3, 1 } } }) -- smooth decelerate for workspace slides
 hl.animation({ leaf = "workspaces", enabled = true, speed = 4.5, bezier = "wsGlide", style = "slide" })
 hl.animation({ leaf = "workspacesIn", enabled = true, speed = 4.5, bezier = "wsGlide", style = "slide" })
 hl.animation({ leaf = "workspacesOut", enabled = true, speed = 4.5, bezier = "wsGlide", style = "slide" })
@@ -308,7 +307,6 @@ hl.window_rule({
 	size = "855 728",
 })
 
-
 -- hyprmon: managed monitor profile include
 require("hyprmon")
 require("windowrules")
@@ -317,9 +315,9 @@ require("windowrules")
 hl.config({ misc = { allow_session_lock_restore = true } })
 
 -- Workspace switching: smooth horizontal slide (direction follows workspace order)
-hl.curve("wsGlide", { type = "bezier", points = { {0.16, 1}, {0.3, 1} } })
-hl.animation({ leaf = "workspaces",    enabled = true, speed = 4.5, bezier = "wsGlide", style = "slide" })
-hl.animation({ leaf = "workspacesIn",  enabled = true, speed = 4.5, bezier = "wsGlide", style = "slide" })
+hl.curve("wsGlide", { type = "bezier", points = { { 0.16, 1 }, { 0.3, 1 } } })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 4.5, bezier = "wsGlide", style = "slide" })
+hl.animation({ leaf = "workspacesIn", enabled = true, speed = 4.5, bezier = "wsGlide", style = "slide" })
 hl.animation({ leaf = "workspacesOut", enabled = true, speed = 4.5, bezier = "wsGlide", style = "slide" })
 -- the scratchpad (special workspace) drops in vertically instead
 hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 4, bezier = "wsGlide", style = "slidevert" })
