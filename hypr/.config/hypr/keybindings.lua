@@ -20,9 +20,15 @@ hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("$HOME/.config/hypr/theme-hypr.sh"))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("$HOME/.config/hypr/theme-hypr.sh --random"))
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("pgrep -f '^quickshell -p .*/lock' || quickshell -p $HOME/.config/quickshell/lock"))
-
-hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("pkill -f '^quickshell -p .*/power' || quickshell -p $HOME/.config/quickshell/power"))
+hl.bind(
+	mainMod .. " + L",
+	hl.dsp.exec_cmd("pgrep -f '^quickshell -p .*/lock' || quickshell -p $HOME/.config/quickshell/lock")
+)
+hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("qs -c bar ipc call bar toggle"))
+hl.bind(
+	mainMod .. " + SHIFT + E",
+	hl.dsp.exec_cmd("pkill -f '^quickshell -p .*/power' || quickshell -p $HOME/.config/quickshell/power")
+)
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 
 -- Move focus with mainMod + arrow keys
@@ -82,22 +88,37 @@ hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tru
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 
 -- Quickshell wallpaper picker (toggle)
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("pkill -f '^quickshell -p .*/wallpick' || quickshell -p $HOME/.config/quickshell/wallpick"))
+hl.bind(
+	mainMod .. " + W",
+	hl.dsp.exec_cmd("pkill -f '^quickshell -p .*/wallpick' || quickshell -p $HOME/.config/quickshell/wallpick")
+)
 
 -- Quickshell clipboard history (toggle)
-hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("pkill -f '^quickshell -p .*/clipboard' || quickshell -p $HOME/.config/quickshell/clipboard"))
+hl.bind(
+	mainMod .. " + SHIFT + V",
+	hl.dsp.exec_cmd("pkill -f '^quickshell -p .*/clipboard' || quickshell -p $HOME/.config/quickshell/clipboard")
+)
 
 -- Screenshots (grim + slurp + satty) — saved to ~/Pictures/Screenshots and copied to clipboard
 local shot = os.getenv("HOME") .. "/.config/hypr/scripts/screenshot.sh"
 hl.bind(mainMod .. " + SHIFT + X", hl.dsp.exec_cmd(shot .. " region"))
-hl.bind(mainMod .. " + CTRL + X",  hl.dsp.exec_cmd(shot .. " output"))
-hl.bind(mainMod .. " + ALT + X",   hl.dsp.exec_cmd(shot .. " window"))
+hl.bind(mainMod .. " + CTRL + X", hl.dsp.exec_cmd(shot .. " output"))
+hl.bind(mainMod .. " + ALT + X", hl.dsp.exec_cmd(shot .. " window"))
 hl.bind(mainMod .. " + SHIFT + Z", hl.dsp.exec_cmd(shot .. " edit"))
+
+-- Screen recording: press to start, again to stop (saved to ~/Videos/Recordings)
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/screen-record.sh"))
 
 -- Clips: save the last 60s of the replay buffer (gpu-screen-recorder)
 hl.bind(mainMod .. " + ALT + G", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/clip-save.sh"))
 
 -- Workspace overview (toggle), like Win+Tab
-hl.bind(mainMod .. " + Tab", hl.dsp.exec_cmd("pkill -f '^quickshell -p .*/overview' || quickshell -p $HOME/.config/quickshell/overview"))
+hl.bind(
+	mainMod .. " + Tab",
+	hl.dsp.exec_cmd("pkill -f '^quickshell -p .*/overview' || quickshell -p $HOME/.config/quickshell/overview")
+)
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("quickshell -p $HOME/.config/quickshell/bar ipc call ai toggle"))
-hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd("pkill -f '^quickshell -p .*/cheatsheet' || quickshell -p $HOME/.config/quickshell/cheatsheet"))
+hl.bind(
+	mainMod .. " + slash",
+	hl.dsp.exec_cmd("pkill -f '^quickshell -p .*/cheatsheet' || quickshell -p $HOME/.config/quickshell/cheatsheet")
+)

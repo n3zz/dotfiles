@@ -54,6 +54,7 @@ alias polybar-l='nvim ~/.config/polybar/launch_polybar.sh'
 alias i3-c='nvim ~/.config/i3/config'
 alias gohome='cd ~'
 alias hyper-c='nvim ~/.config/hypr/hyprland.lua'
+alias up='sudo pacman -Syu && nvidia-rebuild'
 
 # Gamescope wrapper that avoids the Steam Overlay lag-bomb bug
 gamescope-nolag() {
@@ -65,7 +66,15 @@ alias gnl='gamescope-nolag'
 # To start fuzzy finder
 eval "$(fzf --zsh)"
 
-export PATH="$HOME/.local/bin:$PATH"
+
+typeset -U path
+path=(
+  "$HOME/.local/bin"
+  "$HOME/.cargo/bin"
+  $path
+)
+
 
 export EDITOR=nvim
 ff
+export PATH="$HOME/.local/bin:$PATH"
